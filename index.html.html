@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berumi - Catálogo de Carteras</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #f3e8ff;
+      color: #4a044e;
+      scroll-behavior: smooth;
+    }
+
+    /* Tarjetas */
+    .card {
+      transition: transform 0.4s ease, box-shadow 0.3s ease, opacity 0.4s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: scale(1.05) rotate(-1deg);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    /* Animación fade */
+    .fade {
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      display: block;
+    }
+
+    .show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 50;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+    }
+
+    .lightbox.show {
+      visibility: visible;
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="font-sans">
+
+<!-- HEADER -->
+<header class="flex flex-col items-center p-6 bg-[#c084fc] text-white shadow-md">
+  <div class="flex flex-col items-center">
+    <img src="imagenes/logosinfondo.png" alt="Logo Berumi" class="w-32 h-32 rounded-full border border-white mb-2">
+    <h1 class="text-5xl font-bold tracking-wide">Berumi</h1>
+  </div>
+
+  <nav class="mt-4">
+    <ul class="flex gap-10 text-lg">
+      <li><a href="#contacto" class="hover:underline">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="text-center py-20 bg-[#f3e8ff]">
+  <h2 class="text-4xl font-bold mb-2">Descubre lo nuevo</h2>
+  <p class="text-lg mb-5">“Berumi — Tu estilo, tu elegancia, tu esencia.”</p>
+</section>
+
+<!-- CATALOGO -->
+<section id="catalogo" class="py-16">
+  <!-- Filtros -->
+  <div class="flex justify-center gap-4 mb-10 flex-wrap">
+    <button class="filtro px-4 py-2 rounded-lg" data-filter="todas">Todos</button>
+    <button class="filtro px-4 py-2 rounded-lg" data-filter="Carteras">Carteras</button>
+    <button class="filtro px-4 py-2 rounded-lg" data-filter="Riñoneras">Riñoneras</button>
+    <button class="filtro px-4 py-2 rounded-lg" data-filter="Bolsos">Bolsos</button>
+    <button class="filtro px-4 py-2 rounded-lg" data-filter="Billeteras">Billeteras</button>
+  </div>
+
+  <!-- Productos -->
+<div id="productos" class="grid md:grid-cols-3 gap-10 max-w-6xl mx-auto">
+  <!-- Carteras -->
+  <div class="card bg-white rounded-2xl shadow-lg p-4" data-cat="Carteras">
+    <img src="imagenes/baglove.jpg" alt="Cartera Bag Love" class="rounded-lg mb-4">
+    <h3 class="text-xl font-semibold">Bag Love</h3>
+    <p class="text-sm mt-2">Elegancia atemporal con detalles únicos.</p>
+    <p class="mt-2 text-lg font-bold text-[#a855f7]">$37.800 AHORA</p>
+    <p class="mt-2 text-lg font-bold text-gray-500 line-through">$42.000 ANTES</p>
+    <a href="https://wa.me/5492966752037?text=Hola%20Berumi!%20Quiero%20pedir%20la%20Bag%20Love." target="_blank" class="block mt-3 bg-[#c084fc] text-white text-center py-2 rounded-lg hover:bg-[#a855f7] transition">Pedir por WhatsApp</a>
+  </div>
+  <div class="card bg-white rounded-2xl shadow-lg p-4" data-cat="Carteras">
+    <img src="imagenes/joe.jpg" alt="Cartera Bag Joe" class="rounded-lg mb-4">
+    <h3 class="text-xl font-semibold">Bag Joe</h3>
+    <p class="text-sm mt-2">Elegancia atemporal con detalles únicos.</p>
+    <p class="mt-2 text-lg font-bold text-[#a855f7]">$37.800 AHORA</p>
+    <p class="mt-2 text-lg font-bold text-gray-500 line-through">$42.000 ANTES</p>
+    <a href="https://wa.me/5492966752037?text=Hola%20Berumi!%20Quiero%20pedir%20la%20Bag%20Joe." target="_blank" class="block mt-3 bg-[#c084fc] text-white text-center py-2 rounded-lg hover:bg-[#a855f7] transition">Pedir por WhatsApp</a>
+  </div>
+  <div class="card bg-white rounded-2xl shadow-lg p-4" data-cat="Carteras">
+    <img src="imagenes/porto.jpg" alt="Cartera Bag Porto" class="rounded-lg mb-4">
+    <h3 class="text-xl font-semibold">Bag Porto</h3>
+    <p class="text-sm mt-2">Elegancia atemporal con detalles únicos.</p>
+    <p class="mt-2 text-lg font-bold text-[#a855f7]">$35.000</p>
+    <a href="https://wa.me/5492966752037?text=Hola%20Berumi!%20Quiero%20pedir%20la%20Bag%20Porto." target="_blank" class="block mt-3 bg-[#c084fc] text-white text-center py-2 rounded-lg hover:bg-[#a855f7] transition">Pedir por WhatsApp</a>
+  </div>
+  <div class="card bg-white rounded-2xl shadow-lg p-4" data-cat="Carteras">
+    <img src="imagenes/tokio.jpg" alt="Cartera Bag Tokio" class="rounded-lg mb-4">
+    <h3 class="text-xl font-semibold">Bag Tokio</h3>
+    <p class="text-sm mt-2">Elegancia atemporal con detalles únicos.</p>
+    <p class="mt-2 text-lg font-bold text-[#a855f7]">$35.000 AHORA</p>
+    <p class="mt-2 text-lg font-bold text-gray-500 line-through">$42.600 ANTES</p>
+    <a href="https://wa.me/5492966752037?text=Hola%20Berumi!%20Quiero%20pedir%20la%20Bag%20Tokio." target="_blank" class="block mt-3 bg-[#c084fc] text-white text-center py-2 rounded-lg hover:bg-[#a855f7] transition">Pedir por WhatsApp</a>
+  </div>
+  <div class="card bg-white rounded-2xl shadow-lg p-4" data-cat="Carteras">
+    <img src="imagenes/plusia.jpg" alt="Cartera Bag Plusia" class="rounded-lg mb-4">
+    <h3 class="text-xl font-semibold">Bag Bruna</h3>
+    <p class="text-sm mt-2">Ideal para el día a día con estilo.</p>
+    <p class="mt-2 text-lg font-bold text-[#a855f7]">$44.600</p>
+    <a href="https://wa.me/5492966752037?text=Hola%20Berumi!%20Quiero%20pedir%20la%20Bag%20Plusia." target="_blank" class="block mt-3 bg-[#c084fc] text-white text-center py-2 rounded-lg hover:bg-[#a855f7] transition">Pedir por WhatsApp</a>
+  </div>
+  <div class="card bg-white rounded-2xl shadow-lg p-4" data-cat="Carteras">
+    <img src="imagenes/west.jpg" alt="Cartera Bag West" class="rounded-lg mb-4">
+    <h3 class="text-xl font-semibold">Bag West</h3>
+    <p class="text-sm mt-2">Elegancia atemporal con detalles únicos.</p>
+    <p class="mt-2 text-lg font-bold text-[#a855f7]">$32.000 AHORA </p>
+    <p class="mt-2 text-lg font-bold text-gray-500 line-through">$42.600 ANTES </p>
+    <a href="https://wa.me/5492966752037?text=Hola%20Berumi!%20Quiero%20pedir%20la%20Bag%20West." target="_blank" class="block mt-3 bg-[#c084fc] text-white text-center py-2 rounded-lg hover:bg-[#a855f7] transition">Pedir por WhatsApp</a>
+  </div>
+  <div class="card bg-white rounded-2xl shadow-lg p-4" data-cat="Carteras">
+    <img src="imagenes/trayce.jpg" alt="Cartera Bag Trayce" class="rounded-lg mb-4">
+    <h3 class="text-xl font-semibold">Bag Trayce</h3>
+    <p class="text-sm mt-2">Elegancia atemporal con detalles únicos.</p>
+    <p class="mt-2 text-lg font-bold text-[#a855f7]">$35.800 </p>
+    <a href="https://wa.me/5492966752037?text=Hola%20Berumi!%20Quiero%20pedir%20la%20Bag%20Trayce." target="_blank" class="block mt-3 bg-[#c084fc] text-white text-center py-2 rounded-lg hover:bg-[#a855f7] transition">Pedir por WhatsApp</a>
+  </div>
+
+  <!-- Riñoneras -->
+  <div class="card bg-white rounded-2xl shadow-lg p-4" data-cat="Riñoneras">
+    <img src="imagenes/bandolera.jpg" alt="Mini Tote Porto" class="rounded-lg mb-4">
+    <h3 class="text-xl font-semibold">Mini Tote Porto</h3>
+    <p class="text-sm mt-2">Elegancia atemporal con detalles únicos.</p>
+     <p class="mt-2 text-lg font-bold text-[#a855f7]">$30.000</p>
+  
+    <a href="https://wa.me/5492966752037?text=Hola%20Berumi!%20Quiero%20pedir%20la%20Mini Tote Porto%20." target="_blank" class="block mt-3 bg-[#c084fc] text-white text-center py-2 rounded-lg hover:bg-[#a855f7] transition">Pedir por WhatsApp</a>
+  </div>
+  <div class="card bg-white rounded-2xl shadow-lg p-4" data-cat="Riñoneras">
+    <img src="imagenes/abdi.jpg" alt="Mini Tote Ecocuero Engomada" class="rounded-lg mb-4">
+    <h3 class="text-xl font-semibold">Mini Tote Ecocuero Engomada</h3>
+    <p class="text-sm mt-2">Elegancia atemporal con detalles únicos.</p>
+    <p class="mt-2 text-lg font-bold text-[#a855f7]">$23.400 AHORA</p>
+        <p class="mt-2 text-lg font-bold text-gray-500 line-through">$26.000 ANTES </p>
+    <a href="https://wa.me/5492966752037?text=Hola%20Berumi!%20Quiero%20pedir%20el%20Mini Tote%20Ecocuero Engomada." target="_blank" class="block mt-3 bg-[#c084fc] text-white text-center py-2 rounded-lg hover:bg-[#a855f7] transition">Pedir por WhatsApp</a>
+  </div>
+  <div class="card bg-white rounded-2xl shadow-lg p-4" data-cat="Riñoneras">
+    <img src="imagenes/negra.jpg" alt="Riñonera Verona" class="rounded-lg mb-4">
+    <h3 class="text-xl font-semibold">Riñonera Verona</h3>
+    <p class="text-sm mt-2">Elegancia atemporal con detalles únicos.</p>
+     <p class="mt-2 text-lg font-bold text-[#a855f7]">$30.000 </p>
+     
+
+    <a href="https://wa.me/5492966752037?text=Hola%20Berumi!%20Quiero%20pedir%20el%20Riñonera%20Verona." target="_blank" class="block mt-3 bg-[#c084fc] text-white text-center py-2 rounded-lg hover:bg-[#a855f7] transition">Pedir por WhatsApp</a>
+  </div>
+  <div class="card bg-white rounded-2xl shadow-lg p-4" data-cat="Riñoneras">
+    <img src="imagenes/mutra.jpg" alt="Mini Tote Ecocuero" class="rounded-lg mb-4">
+    <h3 class="text-xl font-semibold">Mini Tote Ecocuero</h3>
+    <p class="text-sm mt-2">Elegancia atemporal con detalles únicos.</p>
+    <p class="mt-2 text-lg font-bold text-[#a855f7]">$23.400 AHORA</p>
+        <p class="mt-2 text-lg font-bold text-gray-500 line-through">$28.000 ANTES </p>
+    <a href="https://wa.me/5492966752037?text=Hola%20Berumi!%20Quiero%20pedir%20el%20Mini Tote%20Ecocuero." target="_blank" class="block mt-3 bg-[#c084fc] text-white text-center py-2 rounded-lg hover:bg-[#a855f7] transition">Pedir por WhatsApp</a>
+  </div>
+
+  <!-- Bolsos -->
+  <div class="card bg-white rounded-2xl shadow-lg p-4" data-cat="Bolsos">
+    <img src="imagenes/boslo.jpg" alt="Bolso You" class="rounded-lg mb-4">
+    <h3 class="text-xl font-semibold">Bolso You</h3>
+    <p class="text-sm mt-2">Elegancia atemporal con detalles únicos.</p>
+        <p class="mt-2 text-lg font-bold text-[#a855f7]">$38.500 AHORA</p>
+        <p class="mt-2 text-lg font-bold text-gray-500 line-through">$42.800 ANTES </p>
+    <a href="https://wa.me/5492966752037?text=Hola%20Berumi!%20Quiero%20pedir%20el%20Bolso%20You." target="_blank" class="block mt-3 bg-[#c084fc] text-white text-center py-2 rounded-lg hover:bg-[#a855f7] transition">Pedir por WhatsApp</a>
+  </div>
+  <div class="card bg-white rounded-2xl shadow-lg p-4" data-cat="Bolsos">
+    <img src="imagenes/bolso3.jpg" alt="Bolso Weisite" class="rounded-lg mb-4">
+    <h3 class="text-xl font-semibold">Bolso Weisite</h3>
+     
+    <p class="text-sm mt-2">Elegancia atemporal con detalles únicos.</p>
+    <p class="mt-2 text-lg font-bold text-[#a855f7]">$35.800 AHORA</p>
+    <p class="mt-2 text-lg font-bold text-gray-500 line-through">$42.600 ANTES </p>
+    <a href="https://wa.me/5492966752037?text=Hola%20Berumi!%20Quiero%20pedir%20el%20Bolso%20Weisite." target="_blank" class="block mt-3 bg-[#c084fc] text-white text-center py-2 rounded-lg hover:bg-[#a855f7] transition">Pedir por WhatsApp</a>
+  </div>
+
+
+  <div class="card bg-white rounded-2xl shadow-lg p-4" data-cat="Bolsos">
+    <img src="imagenes/bolsitohongfu.jpg" alt="Bolso Weisite" class="rounded-lg mb-4">
+    <h3 class="text-xl font-semibold">Bolso Hong gu</h3>
+    <p class="text-sm mt-2">Elegancia atemporal con detalles únicos.</p>
+     <p class="mt-2 text-lg font-bold text-[#a855f7]">$11.000 </p>
+    <a href="https://wa.me/5492966752037?text=Hola%20Berumi!%20Quiero%20pedir%20el%20Bolso%20Weisite." target="_blank" class="block mt-3 bg-[#c084fc] text-white text-center py-2 rounded-lg hover:bg-[#a855f7] transition">Pedir por WhatsApp</a>
+  </div>
+
+<!-- Billeteras -->
+  <div class="card bg-white rounded-2xl shadow-lg p-4" data-cat="Billeteras">
+    <img src="imagenes/BillteraNobuckverdecita.jpg" alt="Billetera Nobuck Celeste" class="rounded-lg mb-4">
+    <h3 class="text-xl font-semibold">Billetera Nobuck Celeste</h3>
+    <p class="text-sm mt-2">Elegancia atemporal con detalles únicos.</p>
+      <p class="mt-2 text-lg font-bold text-[#a855f7]">$11.000 </p>
+    <a href="https://wa.me/5492966752037?text=Hola%20Berumi!%20Quiero%20pedir%20la%20Billetera%20Nobuck%20Celeste." target="_blank" class="block mt-3 bg-[#c084fc] text-white text-center py-2 rounded-lg hover:bg-[#a855f7] transition">
+      Pedir por WhatsApp
+    </a>
+  </div>
+
+  <div class="card bg-white rounded-2xl shadow-lg p-4" data-cat="Billeteras">
+    <img src="imagenes/BilleteraNobucknegra.jpg" alt="Billetera Nobuck Negra" class="rounded-lg mb-4">
+    <h3 class="text-xl font-semibold">Billetera Nobuck Negra</h3>
+    <p class="text-sm mt-2">Elegancia atemporal con detalles únicos.</p>
+       <p class="mt-2 text-lg font-bold text-[#a855f7]">$11.000 </p>
+    <a href="https://wa.me/5492966752037?text=Hola%20Berumi!%20Quiero%20pedir%20la%20Billetera%20Nobuck%20Negra." target="_blank" class="block mt-3 bg-[#c084fc] text-white text-center py-2 rounded-lg hover:bg-[#a855f7] transition">
+      Pedir por WhatsApp
+    </a>
+  </div>
+
+  <div class="card bg-white rounded-2xl shadow-lg p-4" data-cat="Billeteras">
+    <img src="imagenes/BillteraNobuck.jpg" alt="Billetera Nobuck Rosa" class="rounded-lg mb-4">
+    <h3 class="text-xl font-semibold">Billetera Nobuck Rosa</h3>
+    <p class="text-sm mt-2">Elegancia atemporal con detalles únicos.</p>
+      <p class="mt-2 text-lg font-bold text-[#a855f7]">$11.000 </p>
+    <a href="https://wa.me/5492966752037?text=Hola%20Berumi!%20Quiero%20pedir%20la%20Billetera%20Nobuck%20Rosa." target="_blank" class="block mt-3 bg-[#c084fc] text-white text-center py-2 rounded-lg hover:bg-[#a855f7] transition">
+      Pedir por WhatsApp
+    </a>
+  </div>
+
+
+
+
+
+
+  <div class="card bg-white rounded-2xl shadow-lg p-4" data-cat="Billeteras">
+    <img src="imagenes/portacel.png" alt="Billetera Nobuck Rosa" class="rounded-lg mb-4">
+    <h3 class="text-xl font-semibold">Porta Celular Gris</h3>
+    <p class="text-sm mt-2">Elegancia atemporal con detalles únicos.</p>
+      <p class="mt-2 text-lg font-bold text-[#a855f7]">$14.000 </p>
+    <a href="https://wa.me/5492966752037?text=Hola%20Berumi!%20Quiero%20pedir%20la%20Billetera%20Nobuck%20Rosa." target="_blank" class="block mt-3 bg-[#c084fc] text-white text-center py-2 rounded-lg hover:bg-[#a855f7] transition">
+      Pedir por WhatsApp
+    </a>
+  </div>
+
+
+ 
+</div> <!-- FIN DE PRODUCTOS -->
+
+</div> <!-- FIN DE PRODUCTOS -->
+</section> <!-- CIERRA LA SECCIÓN DE CATALOGO -->
+
+
+
+
+
+ 
+<!-- CONTACTO -->
+<section id="contacto" class="bg-[#e9d5ff] py-16 text-center">
+  <div class="max-w-xl mx-auto">
+    <h2 class="text-3xl font-semibold mb-6">Contacto</h2>
+    <p class="text-lg mb-2">📞 <strong>Teléfono:</strong> 2966 75 2037</p>
+    <p class="text-lg mb-2">📱 <strong>Instagram:</strong> 
+      <a href="https://www.instagram.com/berumi.s" target="_blank" class="text-[#7e22ce] hover:underline">@berumi.s</a>
+    </p>
+    <p class="text-lg">📱 <strong>Facebook:</strong> 
+      <a href="https://www.facebook.com/berumi.s" target="_blank" class="text-[#7e22ce] hover:underline">@berumi.s</a>
+    </p>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="bg-[#c084fc] text-white text-center py-4">
+  <p>© 2025 Berumi - Todos los derechos reservados</p>
+</footer>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox">
+  <img src="" alt="Imagen grande">
+</div>
+
+<script>
+  // Animación inicial
+  window.addEventListener('load', () => {
+    const cards = document.querySelectorAll('.card');
+    cards.forEach((c, i) => setTimeout(() => c.classList.add('show'), i * 100));
+
+    const botones = document.querySelectorAll('.filtro');
+    botones.forEach(b => b.classList.remove('bg-[#c084fc]', 'text-white'));
+    botones[0].classList.add('bg-[#c084fc]', 'text-white');
+  });
+
+  // FILTRO
+  const cards = document.querySelectorAll('.card');
+  const botones = document.querySelectorAll('.filtro');
+
+  botones.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filtro = btn.dataset.filter;
+
+      // Colores del botón
+      botones.forEach(b => b.classList.remove('bg-[#c084fc]', 'text-white'));
+      btn.classList.add('bg-[#c084fc]', 'text-white');
+
+      // Filtrar tarjetas
+      cards.forEach(card => {
+        if (filtro === 'todas' || card.dataset.cat === filtro) {
+          card.style.display = 'block';
+          setTimeout(() => card.classList.add('show'), 50);
+        } else {
+          card.classList.remove('show');
+          setTimeout(() => card.style.display = 'none', 400);
+        }
+      });
+    });
+  });
+
+  // LIGHTBOX
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = lightbox.querySelector('img');
+
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      const img = card.querySelector('img').src;
+      lightboxImg.src = img;
+      lightbox.classList.add('show');
+    });
+  });
+
+  lightbox.addEventListener('click', () => {
+    lightbox.classList.remove('show');
+  });
+</script>
+
+</body>
+</html>
